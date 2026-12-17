@@ -2,6 +2,7 @@ const base = require('@playwright/test');
 const { HomePage } = require('../pages/homepage');
 const { ProductPage } = require('../pages/productpage');
 const { CartPage } = require('../pages/cartpage');
+const { CheckoutPage } = require('../pages/checkoutpage');
 
 exports.test = base.test.extend({
   homePage: async ({ page }, use) => {
@@ -12,6 +13,9 @@ exports.test = base.test.extend({
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });
 
