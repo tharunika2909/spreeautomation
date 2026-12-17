@@ -13,9 +13,13 @@ class CheckoutPage {
     this.zipInput = page.getByLabel(/zip|postal/i).first();
     this.phoneInput = page.getByLabel(/phone/i).first();
     this.saveAndContinueButton = page
-      .getByRole('button', { name: /save and continue|continue to|next/i })
+      .getByRole('button', { name: /save and continue|continue|next|submit|pay/i })
+      .or(page.locator('button[type="submit"], input[type="submit"]'))
       .first();
     this.paymentSection = page.getByText(/payment/i).first();
+    this.validationError = page
+      .getByText(/required|can't be blank|invalid|please fill|error/i)
+      .first();
   }
 
   // Actions

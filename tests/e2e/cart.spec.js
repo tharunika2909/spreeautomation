@@ -17,4 +17,20 @@ test.describe('Shopping Cart Flows @regression', () => {
       logger.warn('Remove button not visible in the current cart view');
     }
   });
+
+  test('increases item quantity and updates subtotal', async ({ homePage, productPage, cartPage }) => {
+    await homePage.navigate();
+    await homePage.openFirstProduct();
+    await productPage.addToCart();
+
+    await expect(cartPage.checkoutAction).toBeVisible();
+
+    const initialSubtotal = (await cartPage.subtotalText.textContent())?.trim();
+    logger.info(`Initial subtotal: ${initialSubtotal}`);
+
+    await cartPage.increaseQuantity();
+
+    logger.info('Verifying subtotal changed after quantity update');
+    await expect(cartPage.subtotalText).not.toHaveText(initialSubtotal);
+  });
 });
