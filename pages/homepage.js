@@ -27,6 +27,12 @@ class HomePage {
     logger.step('Opening the first visible product');
     await this.productLinks.first().click();
   }
+  async searchProduct(term) {
+    logger.step(`Searching for product: "${term}"`);
+    await this.searchButton.click();
+    await this.searchInput.fill(term);
+    await this.searchInput.press('Enter');
+  }
 }
 
 module.exports = { HomePage };
